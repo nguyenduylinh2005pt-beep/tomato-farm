@@ -1,0 +1,26 @@
+# Datasets and generated models
+data/raw/
+data/processed/
+Dataset/
+models/
+checkpoints/
+runs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# ESP-IDF / PlatformIO / Arduino build output
+build/
+.pio/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+.env
+*.local
