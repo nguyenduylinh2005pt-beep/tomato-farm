@@ -137,6 +137,31 @@ python dashboard_chinh_thuc.py `
 
 ---
 
+### Cách C: Chạy Web và Hardware trên 2 máy khác nhau (cùng mạng Wi-Fi / LAN)
+
+Nếu 1 bạn chạy **Web (Backend + Frontend)** trên máy A và 1 bạn cắm **mạch + Webcam** trên máy B:
+
+1. **Trên máy A (chạy Web):**
+   - Xem IP LAN của máy A bằng lệnh `ipconfig` (dòng `IPv4 Address`, ví dụ `192.168.1.15`).
+   - Chạy Backend với `--host 0.0.0.0` để các máy khác trong LAN gọi vào được (nhớ bấm **Allow access** nếu Windows Firewall hỏi, hoặc mở inbound TCP port `8000`):
+     ```powershell
+     python -m uvicorn main:app --host 0.0.0.0 --port 8000
+     ```
+2. **Trên máy B (chạy Hardware):**
+   - Trỏ `--api-url` về **IP LAN của máy A** (thay cho `127.0.0.1`), và dùng đúng `--conveyor-token` giống máy A:
+     ```powershell
+     cd E:\HocTap\Doan2\Phan_ben_hardware\doan2\doan2
+     python dashboard_chinh_thuc.py `
+       --serial-port COM6 `
+       --camera 0 `
+       --api-url http://192.168.1.15:8000 `
+       --conveyor-token conveyor-token-test `
+       --unit-kg 0.15 `
+       --min-conf 55
+     ```
+
+---
+
 ## 5. Checklist kiểm tra khi test trực tiếp với băng chuyền
 
 1. **Kiểm tra kết nối ban đầu trên cửa sổ OpenCV:**
