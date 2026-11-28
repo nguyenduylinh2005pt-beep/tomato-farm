@@ -1,27 +1,45 @@
-# Kien truc he thong
+# Kiến trúc hệ thống
 
-## Gia dinh da xac nhan
+## Quyết định
 
-- Bai toan image classification ba lop.
-- Moi lan camera quan sat mot qua ca chua.
-- Se thu them anh tren he thong bang tai that de fine-tune.
+AI chạy trên laptop/PC. ESP32 chỉ nhận quyết định phân loại và điều khiển băng tải/cơ cấu chấp hành.
 
-## Phuong an A Laptop inference
+```text
+                         +----------------------+
+Webcam USB --frame------>| PC AI service        |
+                         | MobileNetV3-Small    |
+                         | ONNX Runtime         |
+                         +----------+-----------+
+                                    |
+                          JSON line qua USB
+                                    |
+                         +----------v-----------+
+                         | ESP32                |
+                         | chống lặp theo id    |
+                         | servo/băng tải       |
+                         +----------------------+
+```
 
-Webcam -> Laptop tien xu ly va inference -> Serial USB hoac WebSocket -> ESP32 -> Servo va bang tai.
+## Hai môi trường tách biệt
 
-Day la phuong an de hoan thanh prototype nhanh va on dinh. Chi gui nhan va confidence; khong can gui anh den ESP32.
+1. **Train:** PyTorch trên Google Colab hoặc máy có GPU; tạo checkpoint, metrics và ONNX.
+2. **Runtime:** OpenCV + ONNX Runtime trên laptop nối webcam; không cần cài PyTorch.
 
-## Phuong an B On-device inference
+## Luồng quyết định
 
-Camera/cau truyen anh -> ESP32-S3 co PSRAM -> model INT8 -> Servo va bang tai.
+1. Nhận một ảnh tại thời điểm trigger.
+2. Resize/crop/normalize giống lúc validation.
+3. Model trả xác suất ba lớp.
+4. Nếu confidence dưới ngưỡng, trả `uncertain` và không điều khiển.
+5. Nếu đạt ngưỡng, gửi `{id, class, confidence}`.
+6. ESP32 chỉ xử lý `id` mới và phản hồi `{id, status}`.
 
-Phuong an nay dap ung muc tieu hoc TinyML, nhung can xac minh board thuc su la ESP32-S3, dung luong Flash/PSRAM va cach camera ket noi.
+Trong demo chưa có cảm biến presence, người vận hành nhấn `Space` hoặc gọi API để chụp đúng một lần. Khi lắp băng tải, nên thêm cảm biến quang/IR làm trigger; không nên inference liên tục rồi điều khiển chỉ bằng cooldown vì có thể xử lý một quả nhiều lần.
 
-## Quyet dinh dang cho
+## Tiêu chí trước khi chạy băng tải
 
-- Ma chip in tren module va ten board.
-- Dung luong Flash va PSRAM.
-- Camera cuoi cung va giao tiep camera.
-- Laptop co chi thu thap du lieu hay tham gia inference khi van hanh.
-
+- Test macro-F1 và recall từng lớp đạt mục tiêu đã đặt.
+- Đo confusion matrix trên dữ liệu webcam thực tế.
+- Kiểm tra latency từ trigger đến ACK ESP32.
+- Kiểm tra `uncertain`, mất Serial, mất camera và restart service.
+- Chốt ánh sáng, ROI, khoảng cách camera trước khi thu bộ test cuối.

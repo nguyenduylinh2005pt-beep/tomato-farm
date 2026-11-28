@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#1e6b42"
+backgroundColor = "#fbfaf5"
+secondaryBackgroundColor = "#f1f5ed"
+textColor = "#1c2b22"
+font = "sans-serif"
+baseRadius = "large"
+buttonRadius = "large"
+borderColor = "#dce5db"
+greenColor = "#1e6b42"
+greenBackgroundColor = "#e8f3e9"
+linkColor = "#1e6b42"

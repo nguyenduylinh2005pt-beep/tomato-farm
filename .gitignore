@@ -5,11 +5,15 @@ Dataset/
 models/
 checkpoints/
 runs/
+ai/artifacts/*
+!ai/artifacts/.gitkeep
 
 # Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .venv/
+venv/
 
 # ESP-IDF / PlatformIO / Arduino build output
 build/
@@ -21,6 +25,14 @@ build/
 .DS_Store
 Thumbs.db
 
-# Local configuration and secrets
+# Local configuration, databases, archives and secrets
 .env
 *.local
+*.db
+*.db.bak
+*.rar
+*.zip
+
+# Frontend
+node_modules/
+dist/

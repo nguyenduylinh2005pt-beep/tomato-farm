@@ -1,0 +1,106 @@
+:root {
+  /* Typography */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Surface & Text (Light - Storefront default) */
+  --bg-page: #f7faf7;
+  --bg-surface: #ffffff;
+  --bg-muted: #eef4ee;
+  --bg-subtle: #f1f6f1;
+  --text-primary: #142217;
+  --text-secondary: #4a5d4e;
+  --text-muted: #6f8273;
+  --border-default: #d7e4d8;
+  --border-strong: #b6ccb8;
+
+  /* Brand Colors */
+  --color-primary: #15803d;
+  --color-primary-hover: #166534;
+  --color-primary-soft: #dcfce7;
+  --color-primary-fg: #ffffff;
+
+  /* Apple Red Accent */
+  --color-accent: #dc2626;
+  --color-accent-hover: #b91c1c;
+  --color-accent-soft: #fee2e2;
+  --color-accent-fg: #ffffff;
+
+  /* Order & Semantic Statuses */
+  --status-draft-bg: #fef3c7;
+  --status-draft-text: #92400e;
+  --status-draft-border: #fcd34d;
+
+  --status-confirmed-bg: #dcfce7;
+  --status-confirmed-text: #166534;
+  --status-confirmed-border: #86efac;
+
+  --status-cancelled-bg: #fee2e2;
+  --status-cancelled-text: #991b1b;
+  --status-cancelled-border: #fca5a5;
+
+  --color-info-bg: #e0f2fe;
+  --color-info-text: #075985;
+  --color-info-border: #7dd3fc;
+
+  /* Radius (12-16px system) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(20, 34, 23, 0.06);
+  --shadow-md: 0 6px 18px rgba(20, 34, 23, 0.08);
+  --shadow-lg: 0 16px 36px rgba(20, 34, 23, 0.14);
+
+  /* Focus ring */
+  --ring-focus: 0 0 0 3px rgba(21, 128, 61, 0.25);
+}
+
+.dark {
+  /* Surface & Text (Dark - Manager console) */
+  --bg-page: #0c1410;
+  --bg-surface: #131f19;
+  --bg-muted: #1b2b22;
+  --bg-subtle: #16241d;
+  --text-primary: #ecf5ee;
+  --text-secondary: #a8bfae;
+  --text-muted: #789180;
+  --border-default: #25382d;
+  --border-strong: #365242;
+
+  /* Brand Colors */
+  --color-primary: #22c55e;
+  --color-primary-hover: #16a34a;
+  --color-primary-soft: rgba(34, 197, 94, 0.16);
+  --color-primary-fg: #052e16;
+
+  /* Apple Red Accent */
+  --color-accent: #f87171;
+  --color-accent-hover: #ef4444;
+  --color-accent-soft: rgba(248, 113, 113, 0.16);
+  --color-accent-fg: #450a0a;
+
+  /* Order & Semantic Statuses */
+  --status-draft-bg: rgba(245, 158, 11, 0.16);
+  --status-draft-text: #fcd34d;
+  --status-draft-border: rgba(245, 158, 11, 0.35);
+
+  --status-confirmed-bg: rgba(34, 197, 94, 0.16);
+  --status-confirmed-text: #86efac;
+  --status-confirmed-border: rgba(34, 197, 94, 0.35);
+
+  --status-cancelled-bg: rgba(239, 68, 68, 0.16);
+  --status-cancelled-text: #fca5a5;
+  --status-cancelled-border: rgba(239, 68, 68, 0.35);
+
+  --color-info-bg: rgba(56, 189, 248, 0.16);
+  --color-info-text: #7dd3fc;
+  --color-info-border: rgba(56, 189, 248, 0.35);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.6);
+
+  --ring-focus: 0 0 0 3px rgba(34, 197, 94, 0.32);
+}

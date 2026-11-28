@@ -1,0 +1,6 @@
+-r requirements-runtime.txt
+onnx>=1.17,<2
+scikit-learn>=1.5,<2
+torch>=2.5,<3
+torchvision>=0.20,<1
+

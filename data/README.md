@@ -1,12 +1,15 @@
-# Du lieu
+# Dữ liệu
 
-Khong commit anh dataset lon vao Git.
+Không commit ảnh dataset lớn vào Git. Dataset làm việc hiện đặt tại `Dataset/`; dữ liệu mới nên lưu bản gốc ở `data/raw/local_capture/` rồi mới chia tập.
 
-Dat du lieu tai:
+## Quy tắc bắt buộc
 
-- `data/raw/tomatod/`: dataset tomatOD goc.
-- `data/raw/local_capture/`: anh chup tu bang tai thuc te.
-- `data/processed/`: anh da crop/chia train, validation va test.
+- Ba nhãn chuẩn: `unripe`, `semi_ripe`, `fully_ripe`.
+- Cùng một quả, kể cả ảnh augment hoặc nhiều frame liên tiếp, chỉ được thuộc **một** trong train/valid/test.
+- Chia theo `tomato_id`/phiên quay trước, rồi mới augment train. Không augment trước khi chia.
+- Test set cuối cần ảnh từ đúng webcam, ánh sáng, phông nền và khoảng cách vận hành.
+- Giữ lại ảnh khó, ảnh lỗi và trường hợp model không chắc để cải thiện vòng sau.
 
-Luu thong tin nguon va giay phep cua moi dataset cung voi du lieu goc.
+Mục tiêu khởi đầu hợp lý là tối thiểu 150–300 quả gốc cho mỗi lớp; nhiều góc của cùng một quả không được tính là nhiều quả độc lập.
 
+Giữ thông tin nguồn và giấy phép của từng dataset cùng dữ liệu gốc.
