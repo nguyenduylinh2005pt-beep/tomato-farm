@@ -234,6 +234,56 @@ export function ManagerDashboardPage() {
         </div>
       ) : null}
 
+      {/* Đồ án 2 resources */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Tài liệu và mô hình AI – Đồ án 2</CardTitle>
+          <CardDescription>
+            Tập hợp mã nguồn phần mềm, phần cứng và mô hình phân loại cà chua trong cùng một nơi.
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="grid gap-3 md:grid-cols-3">
+            <a
+              href="https://github.com/JoshuaKimmich-Vn/tomato-farm"
+              target="_blank"
+              rel="noreferrer"
+              className="group rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--color-primary)]"
+            >
+              <p className="text-sm font-semibold text-[var(--text-primary)]">Mã nguồn Website Tomato Farm</p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">React, TypeScript, FastAPI và SQLite</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-primary)]">
+                Mở repository <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </a>
+            <a
+              href="https://github.com/loc501122-design/tomato-sorting-ai-esp32"
+              target="_blank"
+              rel="noreferrer"
+              className="group rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--color-primary)]"
+            >
+              <p className="text-sm font-semibold text-[var(--text-primary)]">Mã nguồn AI và ESP32</p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">Chương trình nhận diện và điều khiển bộ phân loại</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-primary)]">
+                Mở repository <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </a>
+            <a
+              href="https://github.com/nguyenduylinh2005pt-beep/tomato-farm/blob/main/Phan_ben_hardware/doan2/doan2/tomato_model.keras"
+              target="_blank"
+              rel="noreferrer"
+              className="group rounded-[var(--radius-md)] border border-[var(--border-default)] bg-[var(--bg-surface)] p-4 transition-colors hover:border-[var(--color-primary)]"
+            >
+              <p className="text-sm font-semibold text-[var(--text-primary)]">Mô hình AI tomato_model.keras</p>
+              <p className="mt-1 text-xs text-[var(--text-secondary)]">Mô hình phân loại 4 nhãn: chín, xanh, già/chế biến và hỏng</p>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-primary)]">
+                Xem file mô hình <ArrowRight className="h-3.5 w-3.5" />
+              </span>
+            </a>
+          </div>
+        </CardContent>
+      </Card>
+
       {/* Charts */}
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
